@@ -2,6 +2,7 @@
 
 use Concept7\StatamicDataLayerConnector\DatalayerConnector;
 use Facades\Statamic\Console\Processes\Composer;
+use Illuminate\Support\Facades\Validator;
 use Statamic\Contracts\Forms\Form as FormContract;
 use Statamic\Facades\Form;
 use Statamic\Facades\Site;
@@ -320,4 +321,34 @@ it('treats a multi-page form as one page without Forms Pro', function (): void {
         'gclid' => 'abc',
         'event' => 'lead',
     ]);
+});
+
+it('rejects a payload row without a key', function (): void {
+    $form = connectedForm([leadConnection()]);
+
+    $rules = (new DatalayerConnector)
+        ->forForm($form)
+        ->rules();
+
+    $connections = [
+        leadConnection([
+            'payload' => [
+                [
+                    'key' => '',
+                    'value' => '[[gclid]]',
+                ],
+            ],
+        ]),
+    ];
+
+    expect(Validator::make($connections, $rules)->errors()->keys())->toContain('0.payload.0.key');
+});
+
+it('gives payload rows without an id the same id in values and meta', function (): void {
+    $connector = (new DatalayerConnector)->forForm(connectedForm([leadConnection()]));
+
+    $valueRowIds = collect($connector->preProcess($connector->connections())[0]['payload'])->pluck('_id');
+    $metaRowIds = array_keys($connector->render()->toArray()['props']['meta']['lead1234']['payload']['existing']);
+
+    expect($valueRowIds->all())->toBe($metaRowIds);
 });

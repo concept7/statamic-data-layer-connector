@@ -3,9 +3,11 @@
 namespace Concept7\StatamicDataLayerConnector;
 
 use Concept7\StatamicDataLayerConnector\Jobs\FlashDataLayerEvent;
+use Facades\Statamic\Fieldtypes\RowId;
 use Statamic\Contracts\Forms\Submission;
 use Statamic\Facades\Blueprint;
 use Statamic\Fields\Blueprint as BlueprintContract;
+use Statamic\Fields\Fields;
 use Statamic\Forms\Connectors\Connector;
 use Statamic\Support\VueComponent;
 
@@ -25,6 +27,42 @@ class DatalayerConnector extends Connector
     protected function job(Submission $submission, array $connection): ?object
     {
         return new FlashDataLayerEvent($submission, $connection);
+    }
+
+    /**
+     * Grid sub-field rules are not derived from the blueprint, so the payload key is enforced here.
+     *
+     * @return array<string, list<string>>
+     */
+    protected function connectionRules(): array
+    {
+        return [
+            'payload.*.key' => [
+                'required',
+                'string',
+            ],
+        ];
+    }
+
+    /**
+     * Values and meta are pre-processed separately. A payload row saved without an id (written by
+     * hand or in code) would get a different random id in each, and its value and type fields would
+     * then render empty, so such rows get an id derived from their position first.
+     *
+     * @param  array<string, list<array<string, bool|string|null>>|bool|string|null>  $connection
+     */
+    protected function connectionFields(array $connection): Fields
+    {
+        $rowIdHandle = RowId::handle();
+
+        $connection['payload'] = collect(data_get($connection, 'payload', []))
+            ->map(fn (array $row, int $index): array => [
+                $rowIdHandle => "row{$index}",
+                ...$row,
+            ])
+            ->all();
+
+        return parent::connectionFields($connection);
     }
 
     public function render(): VueComponent
