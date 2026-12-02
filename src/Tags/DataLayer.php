@@ -17,6 +17,10 @@ class DataLayer extends Tags
      * {{ nocache }}, after the Google Tag Manager or consent snippet. A page that pushes events is
      * never stored in the static cache, so one visitor's data cannot reach the next. An event that
      * cannot be encoded is skipped rather than breaking the page.
+     *
+     * The push waits for window load: a consent tool sends its Consent Mode update once it has
+     * read the stored preferences, which happens after the inline scripts in the body have run.
+     * An event pushed before that update reaches GA4 and Ads with every consent type denied.
      */
     public function index(): string
     {
@@ -37,7 +41,7 @@ class DataLayer extends Tags
                     return null;
                 }
 
-                return "<script>\n    window.dataLayer = window.dataLayer || [];\n    window.dataLayer.push({$json});\n</script>";
+                return "<script>\n    window.dataLayer = window.dataLayer || [];\n    window.addEventListener('load', () => window.dataLayer.push({$json}));\n</script>";
             })
             ->filter()
             ->implode("\n");
