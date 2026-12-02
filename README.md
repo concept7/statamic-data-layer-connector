@@ -1,4 +1,4 @@
-# DataLayer for Statamic
+# Data Layer Connector for Statamic
 
 Push Google Tag Manager `dataLayer` events after Statamic form submissions. Marketers configure the events per form in the Control Panel, without touching templates.
 
@@ -12,7 +12,7 @@ The addon adds a **Data Layer** connector to Statamic's form connections (Forms 
 ## Installation
 
 ```bash
-composer require concept7/statamic-datalayer
+composer require concept7/statamic-data-layer-connector
 ```
 
 Add the `{{ datalayer }}` tag once to your layout. Put it inside `<body>`, inside `{{ nocache }}`, and **after** your Google Tag Manager or consent snippet:

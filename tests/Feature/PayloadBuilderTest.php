@@ -1,6 +1,6 @@
 <?php
 
-use Concept7\StatamicDataLayer\PayloadBuilder;
+use Concept7\StatamicDataLayerConnector\PayloadBuilder;
 use Statamic\Contracts\Forms\Submission;
 use Statamic\Facades\Form;
 

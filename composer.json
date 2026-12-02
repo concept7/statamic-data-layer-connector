@@ -1,5 +1,5 @@
 {
-    "name": "concept7/statamic-datalayer",
+    "name": "concept7/statamic-data-layer-connector",
     "description": "Push Google Tag Manager dataLayer events after Statamic form submissions, configured per form in the Control Panel.",
     "type": "statamic-addon",
     "license": "MIT",
@@ -20,7 +20,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Concept7\\StatamicDataLayer\\": "src"
+            "Concept7\\StatamicDataLayerConnector\\": "src"
         }
     },
     "autoload-dev": {
@@ -30,12 +30,12 @@
     },
     "extra": {
         "statamic": {
-            "name": "DataLayer",
+            "name": "Data Layer Connector",
             "description": "Push Google Tag Manager dataLayer events after form submissions."
         },
         "laravel": {
             "providers": [
-                "Concept7\\StatamicDataLayer\\ServiceProvider"
+                "Concept7\\StatamicDataLayerConnector\\ServiceProvider"
             ]
         }
     },

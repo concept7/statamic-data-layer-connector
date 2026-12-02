@@ -2,7 +2,7 @@
 
 namespace Tests;
 
-use Concept7\StatamicDataLayer\ServiceProvider;
+use Concept7\StatamicDataLayerConnector\ServiceProvider;
 use Statamic\Testing\AddonTestCase;
 use Statamic\Testing\Concerns\PreventsSavingStacheItemsToDisk;
 
