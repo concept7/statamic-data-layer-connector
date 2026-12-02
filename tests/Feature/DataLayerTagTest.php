@@ -25,6 +25,12 @@ it('renders one push per flashed event', function (): void {
         ->and(strpos($output, '"lead"'))->toBeLessThan(strpos($output, '"brochure"'));
 });
 
+it('pushes on window load, after a consent tool has sent its consent update', function (): void {
+    session()->flash('datalayer.events.first', ['event' => 'lead']);
+
+    expect(renderTag())->toContain("window.addEventListener('load', () => window.dataLayer.push(");
+});
+
 it('escapes script-breaking characters', function (): void {
     session()->flash('datalayer.events.first', [
         'event' => 'lead',

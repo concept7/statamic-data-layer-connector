@@ -31,7 +31,7 @@ Add the `{{ datalayer }}` tag once to your layout. Put it inside `<body>`, insid
 </body>
 ```
 
-Placing it after the consent snippet keeps the Consent Mode default (`gtag('consent', 'default', …)`) ahead of your events. The tag only pushes to `window.dataLayer`; whether tags fire stays up to Google Tag Manager and the visitor's consent.
+Placing it after the consent snippet keeps the Consent Mode default (`gtag('consent', 'default', …)`) ahead of your events. The push itself waits for the window `load` event: consent tools such as Cookie Notice and Cookiebot send their `gtag('consent', 'update', …)` for a returning visitor before then, so GA4 and Ads receive the event with the visitor's actual consent. The tag only pushes to `window.dataLayer`; whether tags fire stays up to Google Tag Manager and the visitor's consent.
 
 ## Setting up events
 
@@ -55,7 +55,7 @@ After a successful submit, the visitor lands on the form's redirect page, or bac
 ```html
 <script>
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({"event":"brochure_request","email":"jane@example.com","gclid":"Cj0KCQ…"});
+    window.addEventListener('load', () => window.dataLayer.push({"event":"brochure_request","email":"jane@example.com","gclid":"Cj0KCQ…"}));
 </script>
 ```
 
