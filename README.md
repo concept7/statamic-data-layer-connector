@@ -1,5 +1,7 @@
 # Data Layer Connector for Statamic
 
+![Push form submissions to Google Tag Manager](https://raw.githubusercontent.com/concept7/statamic-data-layer-connector/main/art/banner.png)
+
 Push Google Tag Manager `dataLayer` events after Statamic form submissions. Marketers configure the events per form in the Control Panel, without touching templates.
 
 The addon adds a **Data Layer** connector to Statamic's form connections (Forms → your form → Connect), next to Email, Webhook and the Forms Pro integrations.
@@ -32,6 +34,8 @@ Add the `{{ datalayer }}` tag once to your layout. Put it inside `<body>`, insid
 Placing it after the consent snippet keeps the Consent Mode default (`gtag('consent', 'default', …)`) ahead of your events. The tag only pushes to `window.dataLayer`; whether tags fire stays up to Google Tag Manager and the visitor's consent.
 
 ## Setting up events
+
+![A visitor submits a form, the connector builds the event, the next page pushes it to the dataLayer](https://raw.githubusercontent.com/concept7/statamic-data-layer-connector/main/art/how-it-works.png)
 
 Open a form in the Control Panel, go to **Connect** and choose **Data Layer**. Each event you add is one `dataLayer.push()`:
 
