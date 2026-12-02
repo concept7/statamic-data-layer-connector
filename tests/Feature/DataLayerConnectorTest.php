@@ -1,6 +1,6 @@
 <?php
 
-use Concept7\StatamicDatalayerConnector\DatalayerConnector;
+use Concept7\StatamicDataLayerConnector\DatalayerConnector;
 use Facades\Statamic\Console\Processes\Composer;
 use Statamic\Contracts\Forms\Form as FormContract;
 use Statamic\Facades\Form;

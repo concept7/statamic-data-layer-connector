@@ -1,6 +1,6 @@
 <?php
 
-namespace Concept7\StatamicDatalayerConnector;
+namespace Concept7\StatamicDataLayerConnector;
 
 use Statamic\Contracts\Forms\Submission;
 use Statamic\Facades\Form;

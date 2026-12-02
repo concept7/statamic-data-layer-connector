@@ -1,7 +1,7 @@
 <?php
 
-use Concept7\StatamicDatalayerConnector\DatalayerConnector;
-use Concept7\StatamicDatalayerConnector\ServiceProvider;
+use Concept7\StatamicDataLayerConnector\DatalayerConnector;
+use Concept7\StatamicDataLayerConnector\ServiceProvider;
 use Statamic\Forms\Connectors\Connector;
 
 it('registers the addon', function (): void {

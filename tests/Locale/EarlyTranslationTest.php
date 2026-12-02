@@ -1,6 +1,6 @@
 <?php
 
-use Concept7\StatamicDatalayerConnector\DatalayerConnector;
+use Concept7\StatamicDataLayerConnector\DatalayerConnector;
 use Statamic\Facades\Form;
 
 it('translates labels when Dutch was loaded before the addon booted', function (): void {

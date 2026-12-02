@@ -1,8 +1,8 @@
 <?php
 
-namespace Concept7\StatamicDatalayerConnector;
+namespace Concept7\StatamicDataLayerConnector;
 
-use Concept7\StatamicDatalayerConnector\Jobs\FlashDataLayerEvent;
+use Concept7\StatamicDataLayerConnector\Jobs\FlashDataLayerEvent;
 use Statamic\Contracts\Forms\Submission;
 use Statamic\Facades\Blueprint;
 use Statamic\Fields\Blueprint as BlueprintContract;
