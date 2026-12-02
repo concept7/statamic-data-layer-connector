@@ -161,3 +161,27 @@ it('offers form fields and system values in the value picker', function (): void
         'submission.form',
     ]);
 });
+
+it('flashes the event when the form redirects to a thank-you page', function (): void {
+    connectedForm([leadConnection()]);
+
+    test()->post(route('statamic.forms.submit', 'contact'), [
+        'email' => 'jan@example.com',
+        'gclid' => 'abc',
+        '_redirect' => '/thanks',
+    ])->assertRedirect('/thanks');
+
+    expect(session('datalayer.events.lead1234.event'))->toBe('lead');
+});
+
+it('flashes the event when an external redirect param sends the visitor back to the form', function (): void {
+    connectedForm([leadConnection()]);
+
+    test()->from('/contact')->post(route('statamic.forms.submit', 'contact'), [
+        'email' => 'jan@example.com',
+        'gclid' => 'abc',
+        '_redirect' => 'https://external.test',
+    ])->assertRedirect('/contact');
+
+    expect(session('datalayer.events.lead1234.event'))->toBe('lead');
+});

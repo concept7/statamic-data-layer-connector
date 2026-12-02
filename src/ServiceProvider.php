@@ -16,10 +16,15 @@ class ServiceProvider extends AddonServiceProvider
         'hotFile' => __DIR__.'/../resources/dist/hot',
     ];
 
+    public function register(): void
+    {
+        parent::register();
+
+        $this->loadJsonTranslationsFrom(__DIR__.'/../lang');
+    }
+
     public function bootAddon(): void
     {
-        $this->loadJsonTranslationsFrom(__DIR__.'/../lang');
-
         Form::addMention(
             'submission.id',
             __('Submission ID'),
