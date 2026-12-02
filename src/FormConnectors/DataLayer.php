@@ -27,7 +27,19 @@ class DataLayer extends Connector
 
     public function render(): VueComponent
     {
-        return VueComponent::render('data-layer-connector', $this->blueprintProps());
+        return VueComponent::render('data-layer-connector', [
+            ...$this->blueprintProps(),
+            'labels' => [
+                'heading' => __('Events'),
+                'description' => __('Each event is pushed to the dataLayer on the first page view after the form is submitted.'),
+                'add' => __('Add event'),
+                'always' => __('Always push'),
+                'if' => __('Push if…'),
+                'deleteHeading' => __('Delete event'),
+                'deleteDescription' => __('Are you sure you want to delete this event?'),
+                'new' => __('New event'),
+            ],
+        ]);
     }
 
     public function blueprint(): BlueprintContract
