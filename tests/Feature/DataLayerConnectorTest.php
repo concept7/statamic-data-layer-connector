@@ -211,10 +211,8 @@ it('skips a redirect to another site of a multisite', function (): void {
     expect(session('datalayer.events'))->toBeNull();
 });
 
-it('flashes the event only after the last page of a multi-page form', function (): void {
-    Composer::shouldReceive('isInstalled')
-        ->andReturnUsing(fn (string $package): bool => $package === 'statamic/forms-pro');
-
+function multiPageForm(): void
+{
     Form::make('contact')
         ->formFields([
             'pages' => [
@@ -263,6 +261,13 @@ it('flashes the event only after the last page of a multi-page form', function (
             ],
         ])
         ->save();
+}
+
+it('flashes the event only after the last page of a multi-page form', function (): void {
+    Composer::shouldReceive('isInstalled')
+        ->andReturnUsing(fn (string $package): bool => $package === 'statamic/forms-pro');
+
+    multiPageForm();
 
     test()->from('/contact')->post(route('statamic.forms.submit', 'contact'), [
         '_page' => 'contact_details',
@@ -273,6 +278,25 @@ it('flashes the event only after the last page of a multi-page form', function (
 
     test()->from('/contact?page=tracking')->post(route('statamic.forms.submit', 'contact'), [
         '_page' => 'tracking',
+        'gclid' => 'abc',
+    ])->assertRedirect('/contact');
+
+    expect(session('datalayer.events.lead1234'))->toBe([
+        'email' => 'jan@example.com',
+        'gclid' => 'abc',
+        'event' => 'lead',
+    ]);
+});
+
+it('treats a multi-page form as one page without Forms Pro', function (): void {
+    Composer::shouldReceive('isInstalled')
+        ->andReturnUsing(fn (string $package): bool => false);
+
+    multiPageForm();
+
+    test()->from('/contact')->post(route('statamic.forms.submit', 'contact'), [
+        '_page' => 'contact_details',
+        'email' => 'jan@example.com',
         'gclid' => 'abc',
     ])->assertRedirect('/contact');
 
