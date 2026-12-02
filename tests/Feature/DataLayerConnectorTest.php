@@ -1,0 +1,163 @@
+<?php
+
+use Concept7\StatamicDataLayer\FormConnectors\DataLayer;
+use Statamic\Contracts\Forms\Form as FormContract;
+use Statamic\Facades\Form;
+
+function connectedForm(array $connections): FormContract
+{
+    $form = Form::make('contact')
+        ->honeypot('winnie')
+        ->formFields([
+            'fields' => [
+                [
+                    'handle' => 'email',
+                    'field' => ['type' => 'text'],
+                ],
+                [
+                    'handle' => 'gclid',
+                    'field' => ['type' => 'hidden'],
+                ],
+            ],
+        ])
+        ->connections(['data_layer' => $connections]);
+
+    $form->save();
+
+    return $form;
+}
+
+function leadConnection(array $overrides = []): array
+{
+    return [
+        'id' => 'lead1234',
+        'event' => 'lead',
+        'payload' => [
+            [
+                'key' => 'gclid',
+                'value' => '[[gclid]]',
+            ],
+        ],
+        ...$overrides,
+    ];
+}
+
+function submitContact(array $data = [], array $headers = []): void
+{
+    test()->withHeaders($headers)->post(route('statamic.forms.submit', 'contact'), [
+        'email' => 'jan@example.com',
+        'gclid' => 'abc',
+        ...$data,
+    ]);
+}
+
+it('flashes the event after a redirecting submit', function (): void {
+    connectedForm([leadConnection()]);
+
+    submitContact();
+
+    expect(session('datalayer.events.lead1234.event'))->toBe('lead');
+});
+
+it('resolves a hidden field as mention', function (): void {
+    connectedForm([leadConnection()]);
+
+    submitContact();
+
+    expect(session('datalayer.events.lead1234.gclid'))->toBe('abc');
+});
+
+it('resolves the system mentions', function (): void {
+    $form = connectedForm([
+        leadConnection([
+            'payload' => [
+                [
+                    'key' => 'submission_id',
+                    'value' => '[[submission.id]]',
+                ],
+                [
+                    'key' => 'form',
+                    'value' => '[[submission.form]]',
+                ],
+            ],
+        ]),
+    ]);
+
+    submitContact();
+
+    expect(session('datalayer.events.lead1234'))
+        ->submission_id->toBe((string) $form->submissions()->first()->id())
+        ->form->toBe('contact');
+});
+
+it('skips disabled and condition-failing connections', function (): void {
+    connectedForm([
+        leadConnection(['enabled' => false]),
+        leadConnection([
+            'id' => 'cond1234',
+            'conditions' => [
+                [
+                    'field' => 'email',
+                    'operator' => 'equals',
+                    'value' => 'other@example.com',
+                ],
+            ],
+        ]),
+    ]);
+
+    submitContact();
+
+    expect(session('datalayer.events'))->toBeNull();
+});
+
+it('skips ajax submits', function (): void {
+    connectedForm([leadConnection()]);
+
+    submitContact(headers: ['X-Requested-With' => 'XMLHttpRequest']);
+
+    expect(session('datalayer.events'))->toBeNull();
+});
+
+it('skips external submission redirects', function (): void {
+    connectedForm([leadConnection()]);
+    Form::redirect('contact', fn (): string => 'https://external.test');
+
+    submitContact();
+
+    expect(session('datalayer.events'))->toBeNull();
+});
+
+it('does not flash when finalized outside the submit route', function (): void {
+    $form = connectedForm([leadConnection()]);
+
+    $form->makeSubmission()
+        ->data(['gclid' => 'abc'])
+        ->asPartial()
+        ->finalize();
+
+    expect(session('datalayer.events'))->toBeNull();
+});
+
+it('skips honeypot submissions', function (): void {
+    connectedForm([leadConnection()]);
+
+    submitContact(['winnie' => 'bot']);
+
+    expect(session('datalayer.events'))->toBeNull();
+});
+
+it('offers form fields and system values in the value picker', function (): void {
+    $form = connectedForm([leadConnection()]);
+
+    $options = (new DataLayer)
+        ->forForm($form)
+        ->blueprint()
+        ->field('payload')
+        ->config()['fields'][1]['field']['options'];
+
+    expect($options)->toHaveKeys([
+        'gclid',
+        'submission.id',
+        'submission.form',
+    ]);
+});
