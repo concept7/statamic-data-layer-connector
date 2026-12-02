@@ -1,8 +1,8 @@
 <?php
 
-namespace Concept7\StatamicDataLayerConnector\Jobs;
+namespace Concept7\StatamicDatalayerConnector\Jobs;
 
-use Concept7\StatamicDataLayerConnector\PayloadBuilder;
+use Concept7\StatamicDatalayerConnector\PayloadBuilder;
 use Statamic\Contracts\Forms\Submission;
 use Statamic\Facades\Form;
 use Statamic\Facades\URL;

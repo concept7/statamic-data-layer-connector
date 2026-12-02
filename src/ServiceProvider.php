@@ -1,6 +1,6 @@
 <?php
 
-namespace Concept7\StatamicDataLayerConnector;
+namespace Concept7\StatamicDatalayerConnector;
 
 use Statamic\Contracts\Forms\Submission;
 use Statamic\Facades\Form;
@@ -8,6 +8,10 @@ use Statamic\Providers\AddonServiceProvider;
 
 class ServiceProvider extends AddonServiceProvider
 {
+    protected $formConnectors = [
+        DatalayerConnector::class,
+    ];
+
     protected $vite = [
         'input' => [
             'resources/js/cp.js',

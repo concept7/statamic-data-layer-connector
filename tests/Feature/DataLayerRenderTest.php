@@ -1,6 +1,6 @@
 <?php
 
-use Concept7\StatamicDataLayerConnector\FormConnectors\DataLayer;
+use Concept7\StatamicDatalayerConnector\DatalayerConnector;
 use Statamic\Facades\Form;
 
 function renderedConnector(): array
@@ -16,7 +16,7 @@ function renderedConnector(): array
 
     $form->save();
 
-    return (new DataLayer)
+    return (new DatalayerConnector)
         ->forForm($form)
         ->render()
         ->toArray();

@@ -1,6 +1,6 @@
 <?php
 
-namespace Concept7\StatamicDataLayerConnector\Tags;
+namespace Concept7\StatamicDatalayerConnector\Tags;
 
 use JsonException;
 use Statamic\Tags\Tags;

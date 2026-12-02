@@ -1,6 +1,6 @@
 <?php
 
-use Concept7\StatamicDataLayerConnector\FormConnectors\DataLayer;
+use Concept7\StatamicDatalayerConnector\DatalayerConnector;
 use Facades\Statamic\Console\Processes\Composer;
 use Statamic\Contracts\Forms\Form as FormContract;
 use Statamic\Facades\Form;
@@ -23,7 +23,7 @@ function connectedForm(array $connections): FormContract
                 ],
             ],
         ])
-        ->connections(['data_layer' => $connections]);
+        ->connections(['datalayer' => $connections]);
 
     $form->save();
 
@@ -152,7 +152,7 @@ it('skips honeypot submissions', function (): void {
 it('offers form fields and system values in the value picker', function (): void {
     $form = connectedForm([leadConnection()]);
 
-    $options = (new DataLayer)
+    $options = (new DatalayerConnector)
         ->forForm($form)
         ->blueprint()
         ->field('payload')
@@ -169,7 +169,7 @@ it('gives the value column the most room in the payload table', function (): voi
     $form = connectedForm([leadConnection()]);
 
     $widths = collect(
-        (new DataLayer)
+        (new DatalayerConnector)
             ->forForm($form)
             ->blueprint()
             ->field('payload')
@@ -260,7 +260,7 @@ function multiPageForm(): void
             ],
         ])
         ->connections([
-            'data_layer' => [
+            'datalayer' => [
                 leadConnection([
                     'payload' => [
                         [

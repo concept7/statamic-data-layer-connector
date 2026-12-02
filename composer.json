@@ -20,7 +20,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Concept7\\StatamicDataLayerConnector\\": "src"
+            "Concept7\\StatamicDatalayerConnector\\": "src"
         }
     },
     "autoload-dev": {
@@ -35,7 +35,7 @@
         },
         "laravel": {
             "providers": [
-                "Concept7\\StatamicDataLayerConnector\\ServiceProvider"
+                "Concept7\\StatamicDatalayerConnector\\ServiceProvider"
             ]
         }
     },
