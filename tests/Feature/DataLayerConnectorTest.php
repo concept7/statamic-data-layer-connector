@@ -1,6 +1,7 @@
 <?php
 
 use Concept7\StatamicDataLayer\FormConnectors\DataLayer;
+use Facades\Statamic\Console\Processes\Composer;
 use Statamic\Contracts\Forms\Form as FormContract;
 use Statamic\Facades\Form;
 use Statamic\Facades\Site;
@@ -208,4 +209,76 @@ it('skips a redirect to another site of a multisite', function (): void {
     submitContact();
 
     expect(session('datalayer.events'))->toBeNull();
+});
+
+it('flashes the event only after the last page of a multi-page form', function (): void {
+    Composer::shouldReceive('isInstalled')
+        ->andReturnUsing(fn (string $package): bool => $package === 'statamic/forms-pro');
+
+    Form::make('contact')
+        ->formFields([
+            'pages' => [
+                [
+                    'id' => 'contact_details',
+                    'sections' => [
+                        [
+                            'fields' => [
+                                [
+                                    'handle' => 'email',
+                                    'field' => ['type' => 'text'],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+                [
+                    'id' => 'tracking',
+                    'sections' => [
+                        [
+                            'fields' => [
+                                [
+                                    'handle' => 'gclid',
+                                    'field' => ['type' => 'hidden'],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ])
+        ->connections([
+            'data_layer' => [
+                leadConnection([
+                    'payload' => [
+                        [
+                            'key' => 'email',
+                            'value' => '[[email]]',
+                        ],
+                        [
+                            'key' => 'gclid',
+                            'value' => '[[gclid]]',
+                        ],
+                    ],
+                ]),
+            ],
+        ])
+        ->save();
+
+    test()->from('/contact')->post(route('statamic.forms.submit', 'contact'), [
+        '_page' => 'contact_details',
+        'email' => 'jan@example.com',
+    ])->assertRedirect('/contact?page=tracking');
+
+    expect(session('datalayer.events'))->toBeNull();
+
+    test()->from('/contact?page=tracking')->post(route('statamic.forms.submit', 'contact'), [
+        '_page' => 'tracking',
+        'gclid' => 'abc',
+    ])->assertRedirect('/contact');
+
+    expect(session('datalayer.events.lead1234'))->toBe([
+        'email' => 'jan@example.com',
+        'gclid' => 'abc',
+        'event' => 'lead',
+    ]);
 });

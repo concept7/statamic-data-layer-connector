@@ -46,7 +46,7 @@ Users need permission to configure forms to edit connections.
 
 ### Result
 
-After a successful submit, the visitor lands on the form's redirect page, or back on the form's page when there is none. That page view renders:
+After a successful submit, the visitor lands on the form's redirect page, or back on the form's page when there is none. On a multi-page form (Forms Pro), this happens after the last page only. That page view renders:
 
 ```html
 <script>
