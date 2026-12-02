@@ -1,0 +1,9 @@
+/vendor/
+/node_modules/
+/.superpowers/
+/resources/dist/hot
+.phpunit.result.cache
+/.phpunit.cache/
+/composer.lock
+/tests/__fixtures__/dev-null/*
+!/tests/__fixtures__/dev-null/.gitkeep
