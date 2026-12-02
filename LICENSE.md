@@ -1,21 +1,24 @@
-MIT License
+# License
 
-Copyright (c) 2026 Concept7
+Copyright (c) 2026 Concept7. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Data Layer Connector is commercial software. It is not free software and it is not open source.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+## Using the software
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+- You may use the software in production only with a valid license, purchased through the Statamic Marketplace. One license covers one site.
+- You may use the software without a license in a local development environment.
+- You may change the source code for use on a site you hold a license for.
+
+## Restrictions
+
+- You may not redistribute, sublicense, resell or publish the software, or any changed version of it, as a whole or in part.
+- You may not remove or bypass any license check.
+
+## Updates and support
+
+A license includes updates and support for one year from the date of purchase. After that, the software keeps working; renewing the license gives access to newer releases and support again.
+
+## Warranty
+
+The software is provided "as is", without warranty of any kind, express or implied. In no event shall Concept7 be liable for any claim, damages or other liability arising from the use of the software.

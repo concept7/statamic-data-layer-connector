@@ -2,7 +2,7 @@
     "name": "concept7/statamic-data-layer-connector",
     "description": "Push Google Tag Manager dataLayer events after Statamic form submissions, configured per form in the Control Panel.",
     "type": "statamic-addon",
-    "license": "MIT",
+    "license": "proprietary",
     "keywords": [
         "statamic",
         "google-tag-manager",

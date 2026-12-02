@@ -78,4 +78,4 @@ vendor/bin/pest
 
 ## License
 
-MIT. See [LICENSE.md](LICENSE.md).
+Data Layer Connector is commercial software. It requires a license from the [Statamic Marketplace](https://statamic.com/addons) for use in production; local development is free. See [LICENSE.md](LICENSE.md).
