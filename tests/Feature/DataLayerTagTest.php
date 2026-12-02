@@ -47,3 +47,30 @@ it('renders nothing on the second request', function (): void {
 
     expect(renderTag())->not->toContain('window.dataLayer.push(');
 });
+
+it('marks the page uncacheable when it pushes events', function (): void {
+    session()->flash('datalayer.events.first', ['event' => 'lead']);
+
+    renderTag();
+
+    expect(request()->attributes->get('statamic.static_caching.uncacheable'))->toBeTrue();
+});
+
+it('leaves the page cacheable without events', function (): void {
+    renderTag();
+
+    expect(request()->attributes->get('statamic.static_caching.uncacheable'))->toBeNull();
+});
+
+it('skips an event that cannot be encoded instead of breaking the page', function (): void {
+    session()->flash('datalayer.events.broken', [
+        'event' => 'lead',
+        'gclid' => "\xB1\x31",
+    ]);
+    session()->flash('datalayer.events.fine', ['event' => 'brochure']);
+
+    $output = renderTag();
+
+    expect(substr_count($output, 'window.dataLayer.push('))->toBe(1)
+        ->and($output)->toContain('"brochure"');
+});

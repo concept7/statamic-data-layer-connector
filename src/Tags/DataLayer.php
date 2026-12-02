@@ -2,6 +2,7 @@
 
 namespace Concept7\StatamicDataLayer\Tags;
 
+use JsonException;
 use Statamic\Tags\Tags;
 
 class DataLayer extends Tags
@@ -13,18 +14,32 @@ class DataLayer extends Tags
      *
      * Renders one dataLayer push per event the DataLayer connector flashed on the submit, so
      * only the first page view after the submit's redirect gets them. Place it inside
-     * {{ nocache }}, after the Google Tag Manager or consent snippet.
+     * {{ nocache }}, after the Google Tag Manager or consent snippet. A page that pushes events is
+     * never stored in the static cache, so one visitor's data cannot reach the next. An event that
+     * cannot be encoded is skipped rather than breaking the page.
      */
     public function index(): string
     {
-        return collect(session('datalayer.events', []))
-            ->map(fn (array $event): string => sprintf(
-                "<script>\n    window.dataLayer = window.dataLayer || [];\n    window.dataLayer.push(%s);\n</script>",
-                json_encode(
-                    $event,
-                    JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR,
-                ),
-            ))
+        $events = session('datalayer.events', []);
+
+        if (filled($events)) {
+            request()->attributes->set('statamic.static_caching.uncacheable', true);
+        }
+
+        return collect($events)
+            ->map(function (array $event): ?string {
+                try {
+                    $json = json_encode(
+                        $event,
+                        JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR,
+                    );
+                } catch (JsonException) {
+                    return null;
+                }
+
+                return "<script>\n    window.dataLayer = window.dataLayer || [];\n    window.dataLayer.push({$json});\n</script>";
+            })
+            ->filter()
             ->implode("\n");
     }
 }

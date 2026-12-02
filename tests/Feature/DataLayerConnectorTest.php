@@ -3,6 +3,8 @@
 use Concept7\StatamicDataLayer\FormConnectors\DataLayer;
 use Statamic\Contracts\Forms\Form as FormContract;
 use Statamic\Facades\Form;
+use Statamic\Facades\Site;
+use Statamic\Facades\URL;
 
 function connectedForm(array $connections): FormContract
 {
@@ -184,4 +186,26 @@ it('flashes the event when an external redirect param sends the visitor back to 
     ])->assertRedirect('/contact');
 
     expect(session('datalayer.events.lead1234.event'))->toBe('lead');
+});
+
+it('skips a redirect to another site of a multisite', function (): void {
+    Site::setSites([
+        'default' => [
+            'name' => 'English',
+            'url' => 'http://localhost/',
+            'locale' => 'en_US',
+        ],
+        'german' => [
+            'name' => 'German',
+            'url' => 'http://german.test/',
+            'locale' => 'de_DE',
+        ],
+    ]);
+    URL::clearUrlCache();
+    connectedForm([leadConnection()]);
+    Form::redirect('contact', fn (): string => 'http://german.test/danke');
+
+    submitContact();
+
+    expect(session('datalayer.events'))->toBeNull();
 });

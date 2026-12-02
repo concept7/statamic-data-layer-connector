@@ -55,13 +55,13 @@ After a successful submit, the visitor lands on the form's redirect page, or bac
 </script>
 ```
 
-The events are flashed to the session, so a refresh or back navigation does not push them again.
+The events are flashed to the session, so a refresh or back navigation does not push them again. A page that pushes events is never stored in the static cache.
 
 ## Not supported
 
 - **Full static caching** (`full` strategy). Use no static caching or the `half` strategy.
 - **AJAX submissions.** Forms submitted with JavaScript get a JSON response and no redirect, so no event is pushed. Push those yourself from your submit handler.
-- **External redirects** set with `Form::redirect()`. The visitor leaves the site before any page view could push the event.
+- **External redirects** set with `Form::redirect()`, including a redirect to another site of a multisite. The visitor leaves the site before any page view could push the event.
 - **Forms Pro Automagic Forms** success pages. They do not use your layout.
 - Submissions finalized from the Control Panel (for example *Mark as not spam*) never push.
 

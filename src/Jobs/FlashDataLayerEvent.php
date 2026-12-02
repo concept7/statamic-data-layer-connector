@@ -20,9 +20,10 @@ class FlashDataLayerEvent
     /**
      * Flash the event for the page view that follows the submit's redirect.
      *
-     * Only a front-end submit that redirects within the site reaches such a page view: an AJAX
-     * submit, a redirect to another site, or a submission finalized from the Control Panel
-     * would push the event on an unrelated page instead.
+     * Only a front-end submit that redirects within the current site reaches such a page view: an
+     * AJAX submit, a redirect to another (multi)site, or a submission finalized from the Control
+     * Panel would push the event on an unrelated page instead. This matches when core itself
+     * flashes the submission.
      */
     public function handle(): void
     {
@@ -33,7 +34,7 @@ class FlashDataLayerEvent
             return;
         }
 
-        if (filled($redirect) && URL::isExternalToApplication($redirect)) {
+        if (URL::isExternal($redirect)) {
             return;
         }
 
