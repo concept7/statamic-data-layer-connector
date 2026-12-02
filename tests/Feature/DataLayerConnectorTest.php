@@ -165,6 +165,21 @@ it('offers form fields and system values in the value picker', function (): void
     ]);
 });
 
+it('gives the value column the most room in the payload table', function (): void {
+    $form = connectedForm([leadConnection()]);
+
+    $widths = collect(
+        (new DataLayer)
+            ->forForm($form)
+            ->blueprint()
+            ->field('payload')
+            ->config()['fields']
+    )->mapWithKeys(fn (array $field): array => [$field['handle'] => $field['field']['width']]);
+
+    expect($widths->sum())->toBe(100)
+        ->and($widths->sort()->keys()->last())->toBe('value');
+});
+
 it('flashes the event when the form redirects to a thank-you page', function (): void {
     connectedForm([leadConnection()]);
 

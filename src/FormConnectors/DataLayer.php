@@ -71,6 +71,7 @@ class DataLayer extends Connector
                                             [
                                                 'handle' => 'key',
                                                 'field' => [
+                                                    'width' => 25,
                                                     'type' => 'text',
                                                     'display' => __('Key'),
                                                     'validate' => ['required'],
@@ -79,6 +80,7 @@ class DataLayer extends Connector
                                             [
                                                 'handle' => 'value',
                                                 'field' => [
+                                                    'width' => 45,
                                                     'type' => 'autocomplete_editor',
                                                     'display' => __('Value'),
                                                     'markdown' => false,
@@ -88,6 +90,7 @@ class DataLayer extends Connector
                                             [
                                                 'handle' => 'type',
                                                 'field' => [
+                                                    'width' => 18,
                                                     'type' => 'select',
                                                     'display' => __('Type'),
                                                     'default' => 'text',
@@ -100,6 +103,7 @@ class DataLayer extends Connector
                                             [
                                                 'handle' => 'hash',
                                                 'field' => [
+                                                    'width' => 12,
                                                     'type' => 'toggle',
                                                     'display' => __('Hash'),
                                                     'default' => false,
