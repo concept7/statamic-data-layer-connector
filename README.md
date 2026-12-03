@@ -33,6 +33,25 @@ Add the `{{ datalayer }}` tag once to your layout. Put it inside `<body>`, insid
 
 Placing it after the consent snippet keeps the Consent Mode default (`gtag('consent', 'default', …)`) ahead of your events. The push itself waits for the window `load` event: consent tools such as Cookie Notice and Cookiebot send their `gtag('consent', 'update', …)` for a returning visitor before then, so GA4 and Ads receive the event with the visitor's actual consent. The tag only pushes to `window.dataLayer`; whether tags fire stays up to Google Tag Manager and the visitor's consent.
 
+### Content Security Policy
+
+The tag prints an inline `<script>`. Under a policy without `'unsafe-inline'`, it needs a nonce. The tag uses Laravel's `Vite::cspNonce()`, so any CSP setup that calls `Vite::useCspNonce()` works without configuration. With `spatie/laravel-csp`, use a nonce generator that shares the nonce with Vite:
+
+```php
+use Illuminate\Support\Facades\Vite;
+use Spatie\Csp\Nonce\NonceGenerator;
+
+class LaravelViteNonceGenerator implements NonceGenerator
+{
+    public function generate(): string
+    {
+        return Vite::useCspNonce();
+    }
+}
+```
+
+Set it as `nonce_generator` in `config/csp.php` and enable nonces with `CSP_NONCE_ENABLED=true`. Keeps the nonce somewhere else? Pass it yourself: `{{ datalayer nonce="..." }}`.
+
 ## Setting up events
 
 ![A visitor submits a form, the connector builds the event, the next page pushes it to the dataLayer](https://raw.githubusercontent.com/concept7/statamic-data-layer-connector/main/art/how-it-works.png)
