@@ -2,6 +2,16 @@
 
 All notable changes to `concept7/statamic-data-layer-connector` are documented in this file.
 
+## v1.1.0 - unreleased
+
+### What's new
+
+- The `{{ datalayer }}` script carries a CSP nonce, so it runs under a Content-Security-Policy without `'unsafe-inline'`. The nonce comes from the `nonce` parameter, Laravel's `Vite::cspNonce()` or the `csp-nonce` binding of `spatie/laravel-csp`.
+
+### What's fixed
+
+- Events are pushed after the window `load` event, so GA4 and Ads receive them with the visitor's stored consent instead of every consent type denied.
+
 ## v1.0.1 - 2026-12-02
 
 ### What's improved
