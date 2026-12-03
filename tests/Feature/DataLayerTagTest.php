@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Vite;
 
 beforeEach(function (): void {
     View::addLocation(__DIR__.'/../__fixtures__/views');
@@ -79,4 +80,24 @@ it('skips an event that cannot be encoded instead of breaking the page', functio
 
     expect(substr_count($output, 'window.dataLayer.push('))->toBe(1)
         ->and($output)->toContain('"brochure"');
+});
+
+it('renders the script without a nonce when there is none', function (): void {
+    session()->flash('datalayer.events.first', ['event' => 'lead']);
+
+    expect(renderTag())->toContain("<script>\n");
+});
+
+it('adds the Vite csp nonce to the script', function (): void {
+    Vite::useCspNonce('from-vite');
+    session()->flash('datalayer.events.first', ['event' => 'lead']);
+
+    expect(renderTag())->toContain('<script nonce="from-vite">');
+});
+
+it('prefers the nonce parameter over the Vite csp nonce', function (): void {
+    Vite::useCspNonce('from-vite');
+    session()->flash('datalayer.events.first', ['event' => 'lead']);
+
+    expect(view('thanks-with-nonce')->render())->toContain('<script nonce="from-param">');
 });
