@@ -2,7 +2,7 @@
 
 All notable changes to `concept7/statamic-data-layer-connector` are documented in this file.
 
-## v1.1.0 - unreleased
+## v1.1.0 - 2026-12-03
 
 ### What's new
 
