@@ -101,3 +101,10 @@ it('prefers the nonce parameter over the Vite csp nonce', function (): void {
 
     expect(view('thanks-with-nonce')->render())->toContain('<script nonce="from-param">');
 });
+
+it('falls back to the csp-nonce binding', function (): void {
+    app()->instance('csp-nonce', 'from-binding');
+    session()->flash('datalayer.events.first', ['event' => 'lead']);
+
+    expect(renderTag())->toContain('<script nonce="from-binding">');
+});
