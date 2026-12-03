@@ -25,7 +25,7 @@ class DataLayer extends Tags
      *
      * Under a Content-Security-Policy without 'unsafe-inline', the script carries a nonce: the
      * `nonce` parameter when given, otherwise Laravel's Vite::cspNonce(), which any CSP package
-     * can fill with Vite::useCspNonce().
+     * can fill with Vite::useCspNonce(), otherwise the `csp-nonce` binding of spatie/laravel-csp.
      */
     public function index(): string
     {
@@ -35,7 +35,9 @@ class DataLayer extends Tags
             request()->attributes->set('statamic.static_caching.uncacheable', true);
         }
 
-        $nonce = $this->params->get('nonce', Vite::cspNonce());
+        $nonce = $this->params->get('nonce')
+            ?? Vite::cspNonce()
+            ?? (app()->bound('csp-nonce') ? app('csp-nonce') : null);
         $nonceAttribute = filled($nonce) ? ' nonce="'.e($nonce).'"' : '';
 
         return collect($events)

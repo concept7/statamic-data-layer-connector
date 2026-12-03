@@ -35,22 +35,11 @@ Placing it after the consent snippet keeps the Consent Mode default (`gtag('cons
 
 ### Content Security Policy
 
-The tag prints an inline `<script>`. Under a policy without `'unsafe-inline'`, it needs a nonce. The tag uses Laravel's `Vite::cspNonce()`, so any CSP setup that calls `Vite::useCspNonce()` works without configuration. With `spatie/laravel-csp`, use a nonce generator that shares the nonce with Vite:
+The tag prints an inline `<script>`. Under a policy without `'unsafe-inline'`, it needs a nonce. The tag takes the first one it finds:
 
-```php
-use Illuminate\Support\Facades\Vite;
-use Spatie\Csp\Nonce\NonceGenerator;
-
-class LaravelViteNonceGenerator implements NonceGenerator
-{
-    public function generate(): string
-    {
-        return Vite::useCspNonce();
-    }
-}
-```
-
-Set it as `nonce_generator` in `config/csp.php` and enable nonces with `CSP_NONCE_ENABLED=true`. Keeps the nonce somewhere else? Pass it yourself: `{{ datalayer nonce="..." }}`.
+1. the `nonce` parameter: `{{ datalayer nonce="..." }}`;
+2. Laravel's `Vite::cspNonce()`, which any CSP setup can fill with `Vite::useCspNonce()`;
+3. the `csp-nonce` binding of `spatie/laravel-csp`, so that package needs no configuration beyond `CSP_NONCE_ENABLED=true`.
 
 ## Setting up events
 
